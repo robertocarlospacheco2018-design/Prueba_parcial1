@@ -1,0 +1,45 @@
+@model IEnumerable<GestionPeliculas.Models.Pelicula>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Listado de Películas</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Crear Nueva Película</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Género</th>
+            <th>Año</th>
+            <th>Director</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.titulo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.genero)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.año)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.director)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-pelicula_id="@item.pelicula_id" class="btn btn-sm btn-warning">Editar</a> |
+                <a asp-action="Details" asp-route-pelicula_id="@item.pelicula_id" class="btn btn-sm btn-info">Detalles</a> |
+                <a asp-action="Delete" asp-route-pelicula_id="@item.pelicula_id" class="btn btn-sm btn-danger">Borrar</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
